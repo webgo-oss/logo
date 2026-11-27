@@ -31,7 +31,7 @@ export default function Login({ mode, onSuccess, navigate }) {
     <div className="auth-page">
       <form className="auth-card" onSubmit={submit}>
         <div className="eyebrow">{isAdmin ? 'Administrator' : 'Brand Assets'}</div>
-        <h1>{isAdmin ? 'Admin sign in' : 'Unstoppable Logos'}</h1>
+        <h1>{isAdmin ? 'Admin sign in' : 'Unstoppable Media Kit'}</h1>
         <p className="auth-sub">
           {isAdmin
             ? 'Sign in with your admin email and password.'

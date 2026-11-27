@@ -17,10 +17,9 @@ export default function Hero({ navLogo, session, navigate, onLogout }) {
           </div>
         </nav>
         <div className="eyebrow">Brand Assets</div>
-        <h1>Unstoppable Logo Showcase</h1>
-        <p>
-          Every logo variation in one place. Preview each one on its intended background and
-          download it as PNG, JPG or TIFF. Background artwork is available in both landscape and portrait.
+        <h1>Unstoppable Media Kit</h1>
+        <p className="hero-tagline">
+          We believe every remarkable development <span className="script">deserves to become unforgettable.</span>
         </p>
       </div>
     </header>

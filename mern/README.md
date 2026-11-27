@@ -1,4 +1,4 @@
-# Unstoppable Logo Showcase (MERN)
+# Unstoppable Media Kit (MERN)
 
 - **MongoDB** stores the 13 logos (section, sub-type, tone, download counter)
 - **Express** serves the API, the preview images and the download route
