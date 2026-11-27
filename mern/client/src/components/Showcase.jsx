@@ -17,8 +17,10 @@ const matcher = (query) => {
 const logoText = (l) =>
   [l.code, l.name, l.variant, l.tone, l.tagline, l.group, l.subtype, 'logo'].filter(Boolean).join(' ');
 const bgText = (b) =>
-  [b.code, b.name, b.set, b.group, b.set === 'landscape' ? 'usp logo landscape' : 'vertical portrait',
-    b.group === 'primary' ? 'green' : 'red', 'background solid jpg'].join(' ');
+  [b.code, b.name, b.set, b.group,
+    b.set === 'landscape' ? 'usp logo landscape solid' : b.set === 'portrait' ? 'vertical portrait solid'
+      : b.set === 'stripes-landscape' ? 'stripes stripe landscape' : 'stripes stripe vertical portrait',
+    b.group === 'primary' ? 'green' : 'red', 'background jpg'].join(' ');
 
 export default function Showcase({ session, navigate, onLogout, onExpired }) {
   const [data, setData] = useState(null);
@@ -60,10 +62,14 @@ export default function Showcase({ session, navigate, onLogout, onExpired }) {
   const empty = { primary: [], secondary: [] };
   const land = bgs && (on('usp') ? { primary: fb(bgs.landscape.primary), secondary: fb(bgs.landscape.secondary) } : empty);
   const port = bgs && (on('vertical') ? { primary: fb(bgs.portrait.primary), secondary: fb(bgs.portrait.secondary) } : empty);
+  const sLand = bgs && (on('stripes-landscape') ? { primary: fb(bgs['stripes-landscape'].primary), secondary: fb(bgs['stripes-landscape'].secondary) } : empty);
+  const sPort = bgs && (on('stripes-vertical') ? { primary: fb(bgs['stripes-portrait'].primary), secondary: fb(bgs['stripes-portrait'].secondary) } : empty);
   const compCount = compP.length + compS.length + brand.length;
   const landCount = land ? land.primary.length + land.secondary.length : 0;
   const portCount = port ? port.primary.length + port.secondary.length : 0;
-  const total = primary.length + secondary.length + compCount + landCount + portCount;
+  const sLandCount = sLand ? sLand.primary.length + sLand.secondary.length : 0;
+  const sPortCount = sPort ? sPort.primary.length + sPort.secondary.length : 0;
+  const total = primary.length + secondary.length + compCount + landCount + portCount + sLandCount + sPortCount;
 
   return (
     <>
@@ -90,6 +96,8 @@ export default function Showcase({ session, navigate, onLogout, onExpired }) {
             <option value="complementary">Complementary Logos</option>
             <option value="usp">Solid Backgrounds · USP Logo</option>
             <option value="vertical">Solid Backgrounds · Vertical</option>
+            <option value="stripes-landscape">Stripes Backgrounds · Landscape</option>
+            <option value="stripes-vertical">Stripes Backgrounds · Vertical</option>
           </select>
         </div>
         {(query.trim() || section !== 'all') && (
@@ -166,7 +174,7 @@ export default function Showcase({ session, navigate, onLogout, onExpired }) {
         </main>
       </div>}
 
-      {bgs && (landCount > 0 || portCount > 0) && (
+      {bgs && (landCount > 0 || portCount > 0 || sLandCount > 0 || sPortCount > 0) && (
         <main className="wrap">
           {landCount > 0 && <BackgroundSection
             id="usp-logo"
@@ -182,6 +190,22 @@ export default function Showcase({ session, navigate, onLogout, onExpired }) {
             title="Solid Backgrounds · Vertical"
             subtitle="Portrait (A4) solid-colour backgrounds with the USP monogram. Green is primary, red is secondary."
             data={port}
+            orientation="portrait"
+          />}
+          {sLandCount > 0 && <BackgroundSection
+            id="stripes-landscape"
+            number="06"
+            title="Stripes Backgrounds · Landscape"
+            subtitle="Landscape (16:9) striped backgrounds. Green is primary, red is secondary."
+            data={sLand}
+            orientation="landscape"
+          />}
+          {sPortCount > 0 && <BackgroundSection
+            id="stripes-vertical"
+            number="07"
+            title="Stripes Backgrounds · Vertical"
+            subtitle="Portrait (A4) striped backgrounds. Green is primary, red is secondary."
+            data={sPort}
             orientation="portrait"
           />}
         </main>

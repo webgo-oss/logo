@@ -112,6 +112,14 @@ Two extra image sets, shown as sections 04 and 05 on the page and stored in thei
 - They load into MongoDB automatically on server start (`ensureBackgrounds`), or with `npm run seed`.
 - API: `GET /api/backgrounds/sections`, `GET /api/backgrounds/:set/:code/download` (`:set` is `landscape` or `portrait`).
 
+## Stripes backgrounds
+Two more sets, shown as sections 06 and 07 and stored in the same `Background` collection:
+- **Stripes · Landscape** (8000 × 4500): `server/public/backgrounds/stripes-landscape/`, numbers 01-28 and 33
+- **Stripes · Vertical** (portrait, 2480 × 3508): `server/public/backgrounds/stripes-portrait/`, numbers 01-28
+- In both sets **01-14 are green = primary** and **15 and up are red = secondary** (edit `server/data/backgrounds.js`).
+- Same layout as the solid sets (`original/` download-only, `preview/` thumbnails), JPG only, and they load into
+  MongoDB automatically on server start. `:set` in the download route can now also be `stripes-landscape` or `stripes-portrait`.
+
 ## Where the images live
 - Preview images (shown on the page): `server/public/logos/preview/` (served to signed-in people at `/assets/logos/preview/logo-XX.png`)
 - Full-size PNG originals: `server/public/logos/original/`

@@ -5,7 +5,7 @@ const Background = require('../models/Background');
 
 const router = express.Router();
 const ROOT = path.join(__dirname, '..', 'public', 'backgrounds');
-const SETS = ['landscape', 'portrait'];
+const SETS = ['landscape', 'portrait', 'stripes-landscape', 'stripes-portrait'];
 
 const toDto = (b) => ({
   code: b.code,
@@ -19,15 +19,14 @@ const toDto = (b) => ({
   downloads: b.downloads,
 });
 
-// GET /api/backgrounds/sections -> { landscape: {primary, secondary}, portrait: {primary, secondary} }
+// GET /api/backgrounds/sections -> { <set>: {primary, secondary} } for each set
 router.get('/sections', async (_req, res, next) => {
   try {
     const all = (await Background.find().sort({ order: 1 }).lean()).map(toDto);
     const pick = (set, group) => all.filter((b) => b.set === set && b.group === group);
-    res.json({
-      landscape: { primary: pick('landscape', 'primary'), secondary: pick('landscape', 'secondary') },
-      portrait: { primary: pick('portrait', 'primary'), secondary: pick('portrait', 'secondary') },
-    });
+    const out = {};
+    for (const set of SETS) out[set] = { primary: pick(set, 'primary'), secondary: pick(set, 'secondary') };
+    res.json(out);
   } catch (err) {
     next(err);
   }

@@ -23,8 +23,8 @@ app.use(
   })
 );
 
-// Background previews (landscape + portrait): signed-in people only; full-size files go through the download route.
-for (const set of ['landscape', 'portrait']) {
+// Background previews (solid + stripes, landscape + portrait): signed-in people only; full-size files go through the download route.
+for (const set of ['landscape', 'portrait', 'stripes-landscape', 'stripes-portrait']) {
   app.use(
     `/assets/backgrounds/${set}/preview`,
     requireAuth,

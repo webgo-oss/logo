@@ -1,11 +1,11 @@
 const mongoose = require('mongoose');
 
-// Solid-colour background artwork. Two sets (landscape = "USP Logo", portrait = "Vertical"),
-// each split into primary (green) and secondary (red).
+// Background artwork: solid colours (landscape = "USP Logo", portrait = "Vertical") and stripes
+// (stripes-landscape, stripes-portrait). Each set is split into primary (green) and secondary (red).
 const backgroundSchema = new mongoose.Schema(
   {
     code: { type: String, required: true }, // "01" ... "18"
-    set: { type: String, enum: ['landscape', 'portrait'], required: true },
+    set: { type: String, enum: ['landscape', 'portrait', 'stripes-landscape', 'stripes-portrait'], required: true },
     group: { type: String, enum: ['primary', 'secondary'], required: true },
     name: { type: String, required: true },
     previewFile: { type: String, required: true },
