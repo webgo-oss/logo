@@ -1,16 +1,16 @@
 
-// Solid-colour sets: 18 landscape ("USP Logo") + 18 portrait ("Vertical"); 01-09 green (primary), 10-18 red (secondary).
+// Solid-colour sets: 18 landscape + 18 portrait; 01-09 green (primary), 10-18 red (secondary).
 // Stripes sets: landscape (8000 x 4500) + portrait (2480 x 3508); 01-14 green (primary), 15+ red (secondary).
 // `codes` lists the image numbers when they are not simply 1..count; `split` is the last primary number.
 const SETS = {
-  landscape: { label: 'USP Logo', prefix: 'usp-landscape', width: 8000, height: 4500, codes: range(18), split: 9 },
-  portrait: { label: 'Vertical', prefix: 'vertical-portrait', width: 2480, height: 3508, codes: range(18), split: 9 },
+  landscape: { label: 'Solid · Landscape', prefix: 'usp-landscape', width: 8000, height: 4500, codes: range(18), split: 9 },
+  portrait: { label: 'Solid · Portrait', prefix: 'vertical-portrait', width: 2480, height: 3508, codes: range(18), split: 9 },
   'stripes-landscape': {
     label: 'Stripes · Landscape', prefix: 'stripes-landscape', width: 8000, height: 4500,
     codes: [...range(28), 33], split: 14,
   },
   'stripes-portrait': {
-    label: 'Stripes · Vertical', prefix: 'stripes-portrait', width: 2480, height: 3508,
+    label: 'Stripes · Portrait', prefix: 'stripes-portrait', width: 2480, height: 3508,
     codes: range(28), split: 14,
   },
 };

@@ -18,8 +18,8 @@ const logoText = (l) =>
   [l.code, l.name, l.variant, l.tone, l.tagline, l.group, l.subtype, 'logo'].filter(Boolean).join(' ');
 const bgText = (b) =>
   [b.code, b.name, b.set, b.group,
-    b.set === 'landscape' ? 'usp logo landscape solid' : b.set === 'portrait' ? 'vertical portrait solid'
-      : b.set === 'stripes-landscape' ? 'stripes stripe landscape' : 'stripes stripe vertical portrait',
+    b.set === 'landscape' ? 'solid landscape horizontal usp logo' : b.set === 'portrait' ? 'solid portrait vertical'
+      : b.set === 'stripes-landscape' ? 'stripes stripe landscape horizontal' : 'stripes stripe portrait vertical',
     b.group === 'primary' ? 'green' : 'red', 'background jpg'].join(' ');
 
 export default function Showcase({ session, navigate, onLogout, onExpired }) {
@@ -60,10 +60,10 @@ export default function Showcase({ session, navigate, onLogout, onExpired }) {
   const compS = on('complementary') ? fl(data.complementary.secondary) : [];
   const brand = on('complementary') ? fl(data.brand) : [];
   const empty = { primary: [], secondary: [] };
-  const land = bgs && (on('usp') ? { primary: fb(bgs.landscape.primary), secondary: fb(bgs.landscape.secondary) } : empty);
-  const port = bgs && (on('vertical') ? { primary: fb(bgs.portrait.primary), secondary: fb(bgs.portrait.secondary) } : empty);
+  const land = bgs && (on('solid-landscape') ? { primary: fb(bgs.landscape.primary), secondary: fb(bgs.landscape.secondary) } : empty);
+  const port = bgs && (on('solid-portrait') ? { primary: fb(bgs.portrait.primary), secondary: fb(bgs.portrait.secondary) } : empty);
   const sLand = bgs && (on('stripes-landscape') ? { primary: fb(bgs['stripes-landscape'].primary), secondary: fb(bgs['stripes-landscape'].secondary) } : empty);
-  const sPort = bgs && (on('stripes-vertical') ? { primary: fb(bgs['stripes-portrait'].primary), secondary: fb(bgs['stripes-portrait'].secondary) } : empty);
+  const sPort = bgs && (on('stripes-portrait') ? { primary: fb(bgs['stripes-portrait'].primary), secondary: fb(bgs['stripes-portrait'].secondary) } : empty);
   const compCount = compP.length + compS.length + brand.length;
   const landCount = land ? land.primary.length + land.secondary.length : 0;
   const portCount = port ? port.primary.length + port.secondary.length : 0;
@@ -82,7 +82,7 @@ export default function Showcase({ session, navigate, onLogout, onExpired }) {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search logos & backgrounds… (e.g. green, white, wordmark, red)"
+              placeholder="Search logos & backgrounds… (e.g. green, red, landscape, portrait, wordmark)"
               aria-label="Search logos and backgrounds"
             />
             {query && (
@@ -94,16 +94,16 @@ export default function Showcase({ session, navigate, onLogout, onExpired }) {
             <option value="primary">Primary Logos</option>
             <option value="secondary">Secondary Logos</option>
             <option value="complementary">Complementary Logos</option>
-            <option value="usp">Solid Backgrounds · USP Logo</option>
-            <option value="vertical">Solid Backgrounds · Vertical</option>
+            <option value="solid-landscape">Solid Backgrounds · Landscape</option>
+            <option value="solid-portrait">Solid Backgrounds · Portrait</option>
             <option value="stripes-landscape">Stripes Backgrounds · Landscape</option>
-            <option value="stripes-vertical">Stripes Backgrounds · Vertical</option>
+            <option value="stripes-portrait">Stripes Backgrounds · Portrait</option>
           </select>
         </div>
         {(query.trim() || section !== 'all') && (
           <div className="result-bar">
             {total === 0
-              ? <>No results{query.trim() && <> for “{query.trim()}”</>}. Try “green”, “white”, “red”, “stacked”, “horizontal” or “wordmark”, or choose “All names”.</>
+              ? <>No results{query.trim() && <> for “{query.trim()}”</>}. Try “green”, “white”, “red”, “landscape”, “portrait”, “stacked” or “wordmark”, or choose “All names”.</>
               : <>{total} result{total === 1 ? '' : 's'}{query.trim() && <> for “{query.trim()}”</>}</>}
           </div>
         )}
@@ -177,18 +177,18 @@ export default function Showcase({ session, navigate, onLogout, onExpired }) {
       {bgs && (landCount > 0 || portCount > 0 || sLandCount > 0 || sPortCount > 0) && (
         <main className="wrap">
           {landCount > 0 && <BackgroundSection
-            id="usp-logo"
+            id="solid-landscape"
             number="04"
-            title="Solid Backgrounds · USP Logo"
-            subtitle="Landscape (16:9) solid-colour backgrounds with the USP monogram. Green is primary, red is secondary."
+            title="Solid Backgrounds · Landscape"
+            subtitle="Landscape (16:9) solid-colour backgrounds with the USP monogram, made for widescreen slides, banners and screens. Green is primary, red is secondary."
             data={land}
             orientation="landscape"
           />}
           {portCount > 0 && <BackgroundSection
-            id="vertical"
+            id="solid-portrait"
             number="05"
-            title="Solid Backgrounds · Vertical"
-            subtitle="Portrait (A4) solid-colour backgrounds with the USP monogram. Green is primary, red is secondary."
+            title="Solid Backgrounds · Portrait"
+            subtitle="Portrait (A4) solid-colour backgrounds with the USP monogram, made for flyers, posters and mobile screens. Green is primary, red is secondary."
             data={port}
             orientation="portrait"
           />}
@@ -196,15 +196,15 @@ export default function Showcase({ session, navigate, onLogout, onExpired }) {
             id="stripes-landscape"
             number="06"
             title="Stripes Backgrounds · Landscape"
-            subtitle="Landscape (16:9) striped backgrounds. Green is primary, red is secondary."
+            subtitle="Landscape (16:9) striped backgrounds, made for widescreen slides, banners and screens. Green is primary, red is secondary."
             data={sLand}
             orientation="landscape"
           />}
           {sPortCount > 0 && <BackgroundSection
-            id="stripes-vertical"
+            id="stripes-portrait"
             number="07"
-            title="Stripes Backgrounds · Vertical"
-            subtitle="Portrait (A4) striped backgrounds. Green is primary, red is secondary."
+            title="Stripes Backgrounds · Portrait"
+            subtitle="Portrait (A4) striped backgrounds, made for flyers, posters and mobile screens. Green is primary, red is secondary."
             data={sPort}
             orientation="portrait"
           />}

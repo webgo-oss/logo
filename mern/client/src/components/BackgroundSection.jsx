@@ -1,7 +1,9 @@
 import BackgroundCard from './BackgroundCard.jsx';
 
 // One section per set: a Primary (green) grid followed by a Secondary (red) grid.
+// `orientation` is "landscape" or "portrait" and is shown in every group label.
 export default function BackgroundSection({ id, number, title, subtitle, data, orientation }) {
+  const o = orientation === 'portrait' ? 'Portrait' : 'Landscape';
   return (
     <section id={id}>
       <div className="sec-head">
@@ -11,14 +13,14 @@ export default function BackgroundSection({ id, number, title, subtitle, data, o
       <p className="sec-sub">{subtitle}</p>
 
       {data.primary.length > 0 && <>
-        <div className="sub-label"><i className="g" />Primary · Green</div>
+        <div className="sub-label"><i className="g" />Primary · Green · {o}</div>
         <div className={`grid grid-${orientation}`}>
           {data.primary.map((b) => <BackgroundCard key={b.code} item={b} orientation={orientation} />)}
         </div>
       </>}
 
       {data.secondary.length > 0 && <>
-        <div className="sub-label"><i className="r" />Secondary · Red</div>
+        <div className="sub-label"><i className="r" />Secondary · Red · {o}</div>
         <div className={`grid grid-${orientation}`}>
           {data.secondary.map((b) => <BackgroundCard key={b.code} item={b} orientation={orientation} />)}
         </div>

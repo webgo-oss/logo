@@ -20,7 +20,7 @@ export default function Hero({ navLogo, session, navigate, onLogout }) {
         <h1>Unstoppable Logo Showcase</h1>
         <p>
           Every logo variation in one place. Preview each one on its intended background and
-          download it as PNG, JPG or TIFF.
+          download it as PNG, JPG or TIFF. Background artwork is available in both landscape and portrait.
         </p>
       </div>
     </header>

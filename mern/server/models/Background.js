@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
 
-// Background artwork: solid colours (landscape = "USP Logo", portrait = "Vertical") and stripes
+// Background artwork: solid colours (landscape and portrait) and stripes
 // (stripes-landscape, stripes-portrait). Each set is split into primary (green) and secondary (red).
 const backgroundSchema = new mongoose.Schema(
   {
