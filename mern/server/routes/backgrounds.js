@@ -5,7 +5,7 @@ const Background = require('../models/Background');
 
 const router = express.Router();
 const ROOT = path.join(__dirname, '..', 'public', 'backgrounds');
-const SETS = ['landscape', 'portrait', 'stripes-landscape', 'stripes-portrait'];
+const SETS = ['landscape', 'portrait', 'stripes-landscape', 'stripes-portrait', 'embossed-portrait'];
 
 const toDto = (b) => ({
   code: b.code,

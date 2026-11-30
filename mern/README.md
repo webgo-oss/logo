@@ -121,6 +121,15 @@ Two more sets, shown as sections 06 and 07 and stored in the same `Background` c
 - Same layout as the solid sets (`original/` download-only, `preview/` thumbnails), JPG only, and they load into
   MongoDB automatically on server start. `:set` in the download route can now also be `stripes-landscape` or `stripes-portrait`.
 
+## Embossed backgrounds
+A fifth set, section 08, stored in the same `Background` collection:
+- **Embossed · Portrait** (4:5, 4500 × 5625): `server/public/backgrounds/embossed-portrait/`, numbers 01-28
+- Each image has stripes in the top half and the embossed monogram on a solid block below.
+- 01-07 green and 08-14 black are **primary**; 15-21 red and 22-28 brown are **secondary** (edit `server/data/backgrounds.js`).
+- Same layout as the other sets (`original/` download-only, `preview/` thumbnails), JPG only, loaded into MongoDB on
+  server start. `:set` in the download route can also be `embossed-portrait`.
+- Note: 03 is identical to 01, and 10 is identical to 08 (as supplied).
+
 ## Where the images live
 - Preview images (shown on the page): `server/public/logos/preview/` (served to signed-in people at `/assets/logos/preview/logo-XX.png`)
 - Full-size PNG originals: `server/public/logos/original/`

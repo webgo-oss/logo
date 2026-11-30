@@ -5,7 +5,7 @@ const mongoose = require('mongoose');
 const backgroundSchema = new mongoose.Schema(
   {
     code: { type: String, required: true }, // "01" ... "18"
-    set: { type: String, enum: ['landscape', 'portrait', 'stripes-landscape', 'stripes-portrait'], required: true },
+    set: { type: String, enum: ['landscape', 'portrait', 'stripes-landscape', 'stripes-portrait', 'embossed-portrait'], required: true },
     group: { type: String, enum: ['primary', 'secondary'], required: true },
     name: { type: String, required: true },
     previewFile: { type: String, required: true },

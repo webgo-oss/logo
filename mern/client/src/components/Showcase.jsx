@@ -19,7 +19,8 @@ const logoText = (l) =>
 const bgText = (b) =>
   [b.code, b.name, b.set, b.group,
     b.set === 'landscape' ? 'solid landscape horizontal usp logo' : b.set === 'portrait' ? 'solid portrait vertical'
-      : b.set === 'stripes-landscape' ? 'stripes stripe landscape horizontal' : 'stripes stripe portrait vertical',
+      : b.set === 'stripes-landscape' ? 'stripes stripe landscape horizontal'
+        : b.set === 'embossed-portrait' ? 'embossed emboss stripes stripe monogram portrait vertical' : 'stripes stripe portrait vertical',
     b.group === 'primary' ? 'green' : 'red', 'background jpg'].join(' ');
 
 export default function Showcase({ session, navigate, onLogout, onExpired }) {
@@ -64,12 +65,14 @@ export default function Showcase({ session, navigate, onLogout, onExpired }) {
   const port = bgs && (on('solid-portrait') ? { primary: fb(bgs.portrait.primary), secondary: fb(bgs.portrait.secondary) } : empty);
   const sLand = bgs && (on('stripes-landscape') ? { primary: fb(bgs['stripes-landscape'].primary), secondary: fb(bgs['stripes-landscape'].secondary) } : empty);
   const sPort = bgs && (on('stripes-portrait') ? { primary: fb(bgs['stripes-portrait'].primary), secondary: fb(bgs['stripes-portrait'].secondary) } : empty);
+  const ePort = bgs && bgs['embossed-portrait'] && (on('embossed-portrait') ? { primary: fb(bgs['embossed-portrait'].primary), secondary: fb(bgs['embossed-portrait'].secondary) } : empty);
   const compCount = compP.length + compS.length + brand.length;
   const landCount = land ? land.primary.length + land.secondary.length : 0;
   const portCount = port ? port.primary.length + port.secondary.length : 0;
   const sLandCount = sLand ? sLand.primary.length + sLand.secondary.length : 0;
   const sPortCount = sPort ? sPort.primary.length + sPort.secondary.length : 0;
-  const total = primary.length + secondary.length + compCount + landCount + portCount + sLandCount + sPortCount;
+  const ePortCount = ePort ? ePort.primary.length + ePort.secondary.length : 0;
+  const total = primary.length + secondary.length + compCount + landCount + portCount + sLandCount + sPortCount + ePortCount;
 
   return (
     <>
@@ -98,6 +101,7 @@ export default function Showcase({ session, navigate, onLogout, onExpired }) {
             <option value="solid-portrait">Solid Backgrounds · Portrait</option>
             <option value="stripes-landscape">Stripes Backgrounds · Landscape</option>
             <option value="stripes-portrait">Stripes Backgrounds · Portrait</option>
+            <option value="embossed-portrait">Stripes Embossed Backgrounds · Portrait</option>
           </select>
         </div>
         {(query.trim() || section !== 'all') && (
@@ -174,7 +178,7 @@ export default function Showcase({ session, navigate, onLogout, onExpired }) {
         </main>
       </div>}
 
-      {bgs && (landCount > 0 || portCount > 0 || sLandCount > 0 || sPortCount > 0) && (
+      {bgs && (landCount > 0 || portCount > 0 || sLandCount > 0 || sPortCount > 0 || ePortCount > 0) && (
         <main className="wrap">
           {landCount > 0 && <BackgroundSection
             id="solid-landscape"
@@ -206,6 +210,14 @@ export default function Showcase({ session, navigate, onLogout, onExpired }) {
             title="Stripes Backgrounds · Portrait"
             subtitle="Portrait (A4) striped backgrounds, made for flyers, posters and mobile screens. Green is primary, red is secondary."
             data={sPort}
+            orientation="portrait"
+          />}
+          {ePortCount > 0 && <BackgroundSection
+            id="embossed-portrait"
+            number="08"
+            title="Embossed Backgrounds · Portrait"
+            subtitle="Portrait (4:5) backgrounds with stripes above and the embossed USP monogram below, made for social posts, posters and mobile screens. Green and black are primary, red and brown are secondary."
+            data={ePort}
             orientation="portrait"
           />}
         </main>

@@ -13,6 +13,13 @@ const SETS = {
     label: 'Stripes · Portrait', prefix: 'stripes-portrait', width: 2480, height: 3508,
     codes: range(28), split: 14,
   },
+  // Stripes on top, solid block with the embossed monogram below. 4500 x 5625 (4:5).
+  // 01-07 green, 08-14 black (primary); 15-21 red, 22-28 brown (secondary).
+  'embossed-portrait': {
+    label: 'Embossed · Portrait', prefix: 'embossed-portrait', width: 4500, height: 5625,
+    codes: range(28), split: 14,
+    tone: (n) => (n <= 7 ? 'Green' : n <= 14 ? 'Black' : n <= 21 ? 'Red' : 'Brown'),
+  },
 };
 
 function range(n) {
@@ -28,7 +35,7 @@ for (const [set, cfg] of Object.entries(SETS)) {
       code,
       set,
       group: primary ? 'primary' : 'secondary',
-      name: `${cfg.label} · ${primary ? 'Green' : 'Red'} ${code}`,
+      name: `${cfg.label} · ${cfg.tone ? cfg.tone(n) : primary ? 'Green' : 'Red'} ${code}`,
       previewFile: `${set}-${code}.jpg`,
       originalFile: `${cfg.prefix}-${code}.jpg`,
       width: cfg.width,
